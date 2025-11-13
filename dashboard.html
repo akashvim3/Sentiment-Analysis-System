@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Live Sentiment Analysis</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>SentiTrack<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title-section">
+                <div>
+                    <h1>Sentiment Analysis Dashboard</h1>
+                    <p>Real-time social media sentiment monitoring</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="refreshBtn" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn-icon" id="exportBtn" title="Export Data">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn-icon" id="settingsBtn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <label for="searchInput"></label><input type="text" id="searchInput" placeholder="Enter keywords, hashtags, or topics to analyze...">
+                    <button class="btn btn-primary" id="analyzeBtn">
+                        <span>Analyze</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <label for="platformFilter"></label><select id="platformFilter" class="filter-select">
+                        <option value="all">All Platforms</option>
+                        <option value="twitter">Twitter</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="reddit">Reddit</option>
+                    </select>
+                    <label for="timeFilter"></label><select id="timeFilter" class="filter-select">
+                        <option value="realtime">Real-Time</option>
+                        <option value="1hour">Last Hour</option>
+                        <option value="24hours">Last 24 Hours</option>
+                        <option value="7days">Last 7 Days</option>
+                        <option value="30days">Last 30 Days</option>
+                    </select>
+                    <label for="sentimentFilter"></label><select id="sentimentFilter" class="filter-select">
+                        <option value="all">All Sentiments</option>
+                        <option value="positive">Positive Only</option>
+                        <option value="negative">Negative Only</option>
+                        <option value="neutral">Neutral Only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="stats-overview">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon positive">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="positiveCount">0</h3>
+                        <p>Positive Sentiments</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon neutral">
+                        <i class="fas fa-meh"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="neutralCount">0</h3>
+                        <p>Neutral Sentiments</p>
+                        <span class="stat-change neutral">
+                            <i class="fas fa-minus"></i> 2.1%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon negative">
+                        <i class="fas fa-frown"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="negativeCount">0</h3>
+                        <p>Negative Sentiments</p>
+                        <span class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> 8.3%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="totalCount">0</h3>
+                        <p>Total Posts Analyzed</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 24.7%
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+        <div class="container">
+            <div class="charts-grid">
+                <!-- Sentiment Distribution Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sentiment Distribution</h3>
+                        <div class="chart-actions">
+                            <button class="btn-icon-small" title="Fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sentimentPieChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Trend Over Time -->
+                <div class="chart-card chart-wide">
+                    <div class="chart-header">
+                        <h3>Sentiment Trend Over Time</h3>
+                        <div class="chart-actions">
+                            <button class="btn-icon-small" title="Fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Platform Comparison -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Platform Comparison</h3>
+                        <div class="chart-actions">
+                            <button class="btn-icon-small" title="Fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="platformBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Feed Section -->
+    <section class="live-feed-section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-broadcast-tower"></i> Live Sentiment Feed</h2>
+                <div class="live-indicator">
+                    <span class="pulse"></span>
+                    <span>LIVE</span>
+                </div>
+            </div>
+            <div class="feed-container" id="liveFeed">
+                <!-- Feed items will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Word Cloud Section -->
+    <section class="wordcloud-section">
+        <div class="container">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Trending Keywords</h3>
+                    <p>Most frequently mentioned words in analyzed posts</p>
+                </div>
+                <div class="wordcloud-container" id="wordCloud">
+                    <!-- Word cloud will be generated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>SentiTrack<span class="pro">PRO</span></span>
+                    </div>
+                    <p class="footer-description">Professional sentiment analysis platform for real-time social media intelligence and data-driven decision making.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="api.html">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="api.html">Documentation</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SentiTrack PRO. All rights reserved.</p>
+                <p>Powered by Advanced AI & Machine Learning</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/sentiment-analyzer.js"></script>
+    <script src="assets/js/chart-handler.js"></script>
+</body>
+</html>

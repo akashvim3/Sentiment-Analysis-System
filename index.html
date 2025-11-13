@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Live Sentiment Analysis Dashboard - Analyze social media sentiment in real-time">
+    <title>Live Sentiment Analysis Dashboard - Real-Time Social Media Intelligence</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>SentiTrack<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="badge">AI-Powered Analytics</span>
+                    <h1 class="hero-title">Transform Social Media Data Into <span class="gradient-text">Actionable Insights</span></h1>
+                    <p class="hero-description">Real-time sentiment analysis dashboard that monitors public opinion across multiple social platforms, helping you make data-driven decisions instantly.</p>
+                    <div class="hero-buttons">
+                        <a href="dashboard.html" class="btn btn-primary">
+                            <span>Start Analyzing</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#features" class="btn btn-secondary">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Learn More</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>10M+</h3>
+                            <p>Posts Analyzed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>99.2%</h3>
+                            <p>Accuracy Rate</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>Real-Time</h3>
+                            <p>Live Updates</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="dashboard-preview">
+                        <div class="preview-header">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <div class="preview-content">
+                            <div class="sentiment-card positive">
+                                <i class="fas fa-smile"></i>
+                                <span>Positive: 68%</span>
+                            </div>
+                            <div class="sentiment-card neutral">
+                                <i class="fas fa-meh"></i>
+                                <span>Neutral: 22%</span>
+                            </div>
+                            <div class="sentiment-card negative">
+                                <i class="fas fa-frown"></i>
+                                <span>Negative: 10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2>Powerful Analytics at Your Fingertips</h2>
+                <p>Comprehensive tools designed for modern sentiment analysis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Track sentiment changes as they happen with live streaming data from multiple social media platforms simultaneously.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Advanced AI Analysis</h3>
+                    <p>Leverage cutting-edge natural language processing algorithms to understand context, emotions, and sentiment nuances.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Interactive Visualizations</h3>
+                    <p>Beautiful, responsive charts and graphs that transform complex data into easy-to-understand visual insights.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Smart Filtering</h3>
+                    <p>Customize your analysis with advanced filters by platform, hashtags, keywords, date ranges, and sentiment categories.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Instant Alerts</h3>
+                    <p>Receive notifications when sentiment trends shift significantly or specific keywords generate unusual activity.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Export & Reports</h3>
+                    <p>Generate comprehensive reports and export data in multiple formats including PDF, CSV, and JSON for further analysis.</p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Process</span>
+                <h2>How It Works</h2>
+                <p>Simple, powerful, and effective sentiment analysis in three steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Connect & Configure</h3>
+                        <p>Enter keywords, hashtags, or topics you want to monitor across social media platforms.</p>
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>AI-Powered Analysis</h3>
+                        <p>Our advanced algorithms process and analyze sentiment from millions of social posts in real-time.</p>
+                        <div class="step-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Visualize & Act</h3>
+                        <p>View comprehensive dashboards with actionable insights to guide your decision-making process.</p>
+                        <div class="step-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Social Intelligence?</h2>
+                <p>Join thousands of businesses making data-driven decisions with real-time sentiment analysis</p>
+                <a href="dashboard.html" class="btn btn-primary btn-large">
+                    <span>Get Started Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>SentiTrack<span class="pro">PRO</span></span>
+                    </div>
+                    <p class="footer-description">Professional sentiment analysis platform for real-time social media intelligence and data-driven decision making.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="api.html">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="api.html">Documentation</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SentiTrack PRO. All rights reserved.</p>
+                <p>Powered by Advanced AI & Machine Learning</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

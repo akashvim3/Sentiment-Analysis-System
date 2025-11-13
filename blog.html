@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - SentiTrack PRO</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>SentiTrack<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Our Blog</h1>
+                <p>Insights, updates, and best practices for sentiment analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Filter -->
+    <section style="padding: 3rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="blog-filters">
+                <button class="filter-btn active" data-category="all">All Posts</button>
+                <button class="filter-btn" data-category="tutorials">Tutorials</button>
+                <button class="filter-btn" data-category="insights">Industry Insights</button>
+                <button class="filter-btn" data-category="updates">Product Updates</button>
+                <button class="filter-btn" data-category="case-studies">Case Studies</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section style="padding: 4rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="featured-post">
+                <div class="featured-post-image">
+                    <span class="featured-badge">Featured</span>
+                    <div class="image-placeholder" style="height: 100%;">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                </div>
+                <div class="featured-post-content">
+                    <span class="post-category">Industry Insights</span>
+                    <h2>The Future of Sentiment Analysis: Trends to Watch in 2025</h2>
+                    <p>Sentiment analysis has evolved dramatically over the past decade. As we move into 2025, new technologies and methodologies are reshaping how businesses understand customer emotions and public opinion. In this comprehensive guide, we explore the key trends that will define the future of sentiment analysis.</p>
+                    <div class="post-meta">
+                        <div class="author-info">
+                            <div class="author-avatar">JS</div>
+                            <div>
+                                <strong>Jane Smith</strong>
+                                <span>October 5, 2025 • 8 min read</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <article class="blog-card" data-category="tutorials">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Tutorials</span>
+                        <h3>Getting Started with the SentiTrack API</h3>
+                        <p>Learn how to integrate sentiment analysis into your applications using our REST API. This step-by-step guide covers authentication, endpoints, and best practices.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">MJ</div>
+                                <div>
+                                    <strong>Michael Johnson</strong>
+                                    <span>Oct 3, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="blog-card" data-category="case-studies">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Case Studies</span>
+                        <h3>How Brand X Increased Customer Satisfaction by 40%</h3>
+                        <p>Discover how a Fortune 500 company used real-time sentiment analysis to transform their customer service strategy and boost satisfaction scores.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">SC</div>
+                                <div>
+                                    <strong>Sarah Chen</strong>
+                                    <span>Sep 28, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="blog-card" data-category="updates">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Product Updates</span>
+                        <h3>Introducing Multi-Language Support for 100+ Languages</h3>
+                        <p>We're excited to announce expanded language support, enabling sentiment analysis in over 100 languages with native-level accuracy.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">DL</div>
+                                <div>
+                                    <strong>David Lee</strong>
+                                    <span>Sep 25, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 4 -->
+                <article class="blog-card" data-category="insights">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Industry Insights</span>
+                        <h3>Understanding Context in Sentiment Analysis</h3>
+                        <p>Context is everything when analyzing sentiment. Learn how modern AI models understand nuance, sarcasm, and cultural differences in text.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">EP</div>
+                                <div>
+                                    <strong>Emily Parker</strong>
+                                    <span>Sep 20, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 5 -->
+                <article class="blog-card" data-category="tutorials">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Tutorials</span>
+                        <h3>Building Custom Dashboards with Our API</h3>
+                        <p>Create personalized sentiment dashboards tailored to your business needs. This tutorial walks through data fetching, visualization, and real-time updates.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">RT</div>
+                                <div>
+                                    <strong>Robert Taylor</strong>
+                                    <span>Sep 15, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 6 -->
+                <article class="blog-card" data-category="insights">
+                    <div class="blog-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="post-category">Industry Insights</span>
+                        <h3>Social Media Sentiment: A Global Perspective</h3>
+                        <p>Explore how sentiment varies across different regions, cultures, and platforms. Key insights from analyzing millions of global social media posts.</p>
+                        <div class="blog-footer">
+                            <div class="author-mini">
+                                <div class="author-avatar-small">AM</div>
+                                <div>
+                                    <strong>Anna Martinez</strong>
+                                    <span>Sep 10, 2025</span>
+                                </div>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <div class="pagination-numbers">
+                    <button class="pagination-num active">1</button>
+                    <button class="pagination-num">2</button>
+                    <button class="pagination-num">3</button>
+                    <button class="pagination-num">4</button>
+                </div>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section style="padding: 6rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="newsletter-content">
+                    <h2>Subscribe to Our Newsletter</h2>
+                    <p>Get the latest insights, tutorials, and product updates delivered to your inbox.</p>
+                </div>
+                <form class="newsletter-form">
+                    <label>
+                        <input type="email" placeholder="Enter your email address" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>SentiTrack<span class="pro">PRO</span></span>
+                    </div>
+                    <p class="footer-description">Professional sentiment analysis platform for real-time social media intelligence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="api.html">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="api.html">Documentation</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SentiTrack PRO. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+<script>
+        // Blog filtering
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.dataset.category;
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

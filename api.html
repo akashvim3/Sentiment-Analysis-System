@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - SentiTrack PRO</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>SentiTrack<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- API Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>API Documentation</h1>
+                <p>Integrate powerful sentiment analysis into your applications</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Content -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <div class="api-layout">
+                <!-- Sidebar -->
+                <aside class="api-sidebar">
+                    <nav class="api-nav">
+                        <h4>Getting Started</h4>
+                        <ul>
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#authentication">Authentication</a></li>
+                            <li><a href="#rate-limits">Rate Limits</a></li>
+                            <li><a href="#errors">Error Handling</a></li>
+                        </ul>
+                        <h4>Endpoints</h4>
+                        <ul>
+                            <li><a href="#analyze">Analyze Text</a></li>
+                            <li><a href="#stream">Real-Time Stream</a></li>
+                            <li><a href="#historical">Historical Data</a></li>
+                            <li><a href="#keywords">Keyword Tracking</a></li>
+                        </ul>
+                        <h4>SDKs</h4>
+                        <ul>
+                            <li><a href="#python">Python</a></li>
+                            <li><a href="#javascript">JavaScript</a></li>
+                            <li><a href="#php">PHP</a></li>
+                            <li><a href="#ruby">Ruby</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="api-content">
+                    <!-- Introduction -->
+                    <section id="introduction" class="api-section">
+                        <h2>Introduction</h2>
+                        <p>The SentiTrack PRO API provides programmatic access to our powerful sentiment analysis engine. Use it to analyze text, track sentiment trends, and integrate real-time social media intelligence into your applications.</p>
+
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Base URL</strong>
+                                <code>https://api.sentitrackpro.com/v1</code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Authentication -->
+                    <section id="authentication" class="api-section">
+                        <h2>Authentication</h2>
+                        <p>All API requests require authentication using an API key. Include your API key in the request header:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Headers</span>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre><code>Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json</code></pre>
+                        </div>
+
+                        <div class="info-box warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Security Notice</strong>
+                                <p>Never expose your API key in client-side code. Always make API calls from your server.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Rate Limits -->
+                    <section id="rate-limits" class="api-section">
+                        <h2>Rate Limits</h2>
+                        <p>API rate limits vary by plan:</p>
+
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Requests per Minute</th>
+                                    <th>Monthly Quota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Starter</td>
+                                    <td>60</td>
+                                    <td>10,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Professional</td>
+                                    <td>300</td>
+                                    <td>100,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise</td>
+                                    <td>Custom</td>
+                                    <td>Unlimited</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Error Handling -->
+                    <section id="errors" class="api-section">
+                        <h2>Error Handling</h2>
+                        <p>The API uses standard HTTP status codes. All error responses include a JSON body with details:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Error Response</span>
+                            </div>
+                            <pre><code>{
+  "error": {
+    "code": "invalid_request",
+    "message": "The text parameter is required",
+    "status": 400
+  }
+}</code></pre>
+                        </div>
+
+                        <h3>Common Error Codes</h3>
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>400</td>
+                                    <td>invalid_request</td>
+                                    <td>The request was malformed or missing required parameters</td>
+                                </tr>
+                                <tr>
+                                    <td>401</td>
+                                    <td>unauthorized</td>
+                                    <td>Invalid or missing API key</td>
+                                </tr>
+                                <tr>
+                                    <td>429</td>
+                                    <td>rate_limit_exceeded</td>
+                                    <td>Too many requests</td>
+                                </tr>
+                                <tr>
+                                    <td>500</td>
+                                    <td>internal_error</td>
+                                    <td>An error occurred on our servers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Analyze Endpoint -->
+                    <section id="analyze" class="api-section">
+                        <h2>Analyze Text</h2>
+                        <p>Analyze the sentiment of a given text.</p>
+
+                        <div class="endpoint-box">
+                            <span class="method post">POST</span>
+                            <code>/analyze</code>
+                        </div>
+
+                        <h3>Request Parameters</h3>
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>text</td>
+                                    <td>string</td>
+                                    <td>Yes</td>
+                                    <td>The text to analyze (max 5000 characters)</td>
+                                </tr>
+                                <tr>
+                                    <td>language</td>
+                                    <td>string</td>
+                                    <td>No</td>
+                                    <td>Language code (auto-detected if not provided)</td>
+                                </tr>
+                                <tr>
+                                    <td>include_emotions</td>
+                                    <td>boolean</td>
+                                    <td>No</td>
+                                    <td>Include detailed emotion analysis (default: false)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Example Request</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>cURL</span>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre><code>curl -X POST https://api.sentitrackpro.com/v1/analyze \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "This product is amazing! I love it!",
+    "include_emotions": true
+  }'</code></pre>
+                        </div>
+
+                        <h3>Example Response</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>JSON</span>
+                            </div>
+                            <pre><code>{
+  "sentiment": "positive",
+  "confidence": 0.96,
+  "score": 0.85,
+  "emotions": {
+    "joy": 0.82,
+    "surprise": 0.65,
+    "trust": 0.71
+  },
+  "language": "en",
+  "processed_at": "2025-10-07T18:25:43Z"
+}</code></pre>
+                        </div>
+                    </section>
+
+                    <!-- Stream Endpoint -->
+                    <section id="stream" class="api-section">
+                        <h2>Real-Time Stream</h2>
+                        <p>Connect to a real-time stream of sentiment data for specific keywords or topics.</p>
+
+                        <div class="endpoint-box">
+                            <span class="method get">GET</span>
+                            <code>/stream</code>
+                        </div>
+
+                        <h3>Request Parameters</h3>
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>keywords</td>
+                                    <td>array</td>
+                                    <td>Yes</td>
+                                    <td>Keywords to track (max 10)</td>
+                                </tr>
+                                <tr>
+                                    <td>platforms</td>
+                                    <td>array</td>
+                                    <td>No</td>
+                                    <td>Social platforms to monitor (default: all)</td>
+                                </tr>
+                                <tr>
+                                    <td>sentiment_filter</td>
+                                    <td>string</td>
+                                    <td>No</td>
+                                    <td>Filter by sentiment (positive, negative, neutral)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Example Request</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>JavaScript</span>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre><code>const eventSource = new EventSource(
+  'https://api.sentitrackpro.com/v1/stream?keywords=product,brand&platforms=twitter,facebook',
+  { headers: { 'Authorization': 'Bearer YOUR_API_KEY' } }
+);
+
+eventSource.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log('New sentiment:', data);
+};</code></pre>
+                        </div>
+                    </section>
+
+                    <!-- Historical Data -->
+                    <section id="historical" class="api-section">
+                        <h2>Historical Data</h2>
+                        <p>Retrieve historical sentiment data for analysis.</p>
+
+                        <div class="endpoint-box">
+                            <span class="method get">GET</span>
+                            <code>/historical</code>
+                        </div>
+
+                        <h3>Query Parameters</h3>
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>keyword</td>
+                                    <td>string</td>
+                                    <td>Yes</td>
+                                    <td>The keyword to search for</td>
+                                </tr>
+                                <tr>
+                                    <td>start_date</td>
+                                    <td>string</td>
+                                    <td>Yes</td>
+                                    <td>Start date (ISO 8601 format)</td>
+                                </tr>
+                                <tr>
+                                    <td>end_date</td>
+                                    <td>string</td>
+                                    <td>Yes</td>
+                                    <td>End date (ISO 8601 format)</td>
+                                </tr>
+                                <tr>
+                                    <td>interval</td>
+                                    <td>string</td>
+                                    <td>No</td>
+                                    <td>Data aggregation interval (hour, day, week)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Python SDK -->
+                    <section id="python" class="api-section">
+                        <h2>Python SDK</h2>
+                        <p>Install the official Python SDK for easy integration:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Installation</span>
+                            </div>
+                            <pre><code>pip install sentitrack-pro</code></pre>
+                        </div>
+
+                        <h3>Usage Example</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Python</span>
+                            </div>
+                            <pre><code>from sentitrack import SentiTrack
+
+client = SentiTrack(api_key='YOUR_API_KEY')
+
+# Analyze text
+result = client.analyze('This is amazing!')
+print(f"Sentiment: {result.sentiment}")
+print(f"Confidence: {result.confidence}")
+
+# Stream real-time data
+for post in client.stream(keywords=['product', 'brand']):
+    print(f"{post.text} - {post.sentiment}")</code></pre>
+                        </div>
+                    </section>
+
+                    <!-- JavaScript SDK -->
+                    <section id="javascript" class="api-section">
+                        <h2>JavaScript SDK</h2>
+                        <p>Install via npm:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Installation</span>
+                            </div>
+                            <pre><code>npm install sentitrack-pro</code></pre>
+                        </div>
+
+                        <h3>Usage Example</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>JavaScript</span>
+                            </div>
+                            <pre><code>const SentiTrack = require('sentitrack-pro');
+
+const client = new SentiTrack('YOUR_API_KEY');
+
+// Analyze text
+const result = await client.analyze({
+  text: 'This is amazing!',
+  includeEmotions: true
+});
+
+console.log(`Sentiment: ${result.sentiment}`);
+console.log(`Confidence: ${result.confidence}`);</code></pre>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>SentiTrack<span class="pro">PRO</span></span>
+                    </div>
+                    <p class="footer-description">Professional sentiment analysis platform for real-time social media intelligence.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="api.html">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="api.html">Documentation</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SentiTrack PRO. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+
+<script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block');
+            const code = codeBlock.querySelector('code').textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            });
+        }
+
+        // Smooth scroll for sidebar links
+        document.querySelectorAll('.api-nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
