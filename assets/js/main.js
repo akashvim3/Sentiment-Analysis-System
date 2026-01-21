@@ -195,8 +195,8 @@ class SentimentAnalyzer {
 
     extractKeywords(text) {
         const words = text.toLowerCase()
-            .replace(/[^ws]/g, '')
-            .split(/s+/)
+            .replace(/[^\w\s]/g, '')
+            .split(/\s+/)
             .filter(word => word.length > 4);
 
         const frequency = {};
@@ -320,7 +320,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
 
                 // Start live updates
-                setInterval(addFeedItem, 5000);
+                if (window.sentimentInterval) {
+                    clearInterval(window.sentimentInterval);
+                }
+                window.sentimentInterval = setInterval(addFeedItem, 5000);
             }
         });
     }
@@ -337,6 +340,11 @@ document.addEventListener('DOMContentLoaded', function() {
             for (let i = 0; i < 5; i++) {
                 addFeedItem();
             }
+            // Restart the interval to ensure it continues
+            if (window.sentimentInterval) {
+                clearInterval(window.sentimentInterval);
+            }
+            window.sentimentInterval = setInterval(addFeedItem, 5000);
         });
     }
 
@@ -369,5 +377,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Start live updates
-    setInterval(addFeedItem, 5000);
+    if (window.sentimentInterval) {
+        clearInterval(window.sentimentInterval);
+    }
+    window.sentimentInterval = setInterval(addFeedItem, 5000);
 });

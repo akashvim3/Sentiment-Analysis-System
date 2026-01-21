@@ -12,6 +12,13 @@ const chartInstances = {
     platformBar: null
 };
 
+// Interval storage
+const chartIntervals = {
+    trendUpdate: null,
+    pieUpdate: null,
+    platformUpdate: null
+};
+
 // Chart color schemes
 const chartColors = {
     positive: '#10b981',
@@ -517,18 +524,23 @@ function generateTrendData(count, baseValue, maxValue) {
  * Start real-time chart updates
  */
 function startRealTimeUpdates() {
+    // Clear existing intervals if present
+    if (chartIntervals.trendUpdate) clearInterval(chartIntervals.trendUpdate);
+    if (chartIntervals.pieUpdate) clearInterval(chartIntervals.pieUpdate);
+    if (chartIntervals.platformUpdate) clearInterval(chartIntervals.platformUpdate);
+    
     // Update trend line chart every 5 seconds
-    setInterval(() => {
+    chartIntervals.trendUpdate = setInterval(() => {
         updateTrendLineChart();
     }, 5000);
 
     // Update pie chart every 3 seconds
-    setInterval(() => {
+    chartIntervals.pieUpdate = setInterval(() => {
         updateSentimentPieChart();
     }, 3000);
 
     // Update bar chart every 7 seconds
-    setInterval(() => {
+    chartIntervals.platformUpdate = setInterval(() => {
         updatePlatformBarChart();
     }, 7000);
 }
@@ -775,6 +787,9 @@ function destroyAllCharts() {
     Object.keys(chartInstances).forEach(key => {
         destroyChart(key);
     });
+    
+    // Also cleanup intervals
+    cleanupChartIntervals();
 }
 
 /**
@@ -795,8 +810,18 @@ window.addEventListener('resize', () => {
     window.resizeTimeout = setTimeout(resizeAllCharts, 250);
 });
 
+// Cleanup function for intervals
+function cleanupChartIntervals() {
+    if (chartIntervals.trendUpdate) clearInterval(chartIntervals.trendUpdate);
+    if (chartIntervals.pieUpdate) clearInterval(chartIntervals.pieUpdate);
+    if (chartIntervals.platformUpdate) clearInterval(chartIntervals.platformUpdate);
+}
+
 // Cleanup on page unload
-window.addEventListener('beforeunload', destroyAllCharts);
+window.addEventListener('beforeunload', () => {
+    cleanupChartIntervals();
+    destroyAllCharts();
+});
 
 /**
  * Export chart utilities for external use
